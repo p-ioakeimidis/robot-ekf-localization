@@ -9,12 +9,12 @@
   <arg name="robot_pose" value="-x $(arg x) -y $(arg y) -z $(arg z) -R $(arg roll) -P $(arg pitch) -Y $(arg yaw)" />
   <arg name="paused" default="false"/>
   <arg name="use_sim_time" default="true"/>
-  <arg name="gui" default="false"/>
+  <arg name="gui" default="true"/>
   <arg name="headless" default="false"/>
   <arg name="debug" default="false"/>
   <arg name="rviz" default="true" />
   <arg name="rviz_config" default="$(find first_robot)/config/default.rviz" />
-  <arg name="world" default="empty" doc="Options: test, empty"/>
+  <arg name="world" default="test" doc="Options: test, empty"/>
   <param name="use_sim_time" value="true"/>
   <param name="robot_description"
          command="$(find xacro)/xacro $(find first_robot)/urdf/v2_robot.urdf.xacro"/>
@@ -27,13 +27,14 @@
     --timeout 120
     tu_delft_base_control" />
   <!-- Start Gazebo with ROS API plugin -->
+  <env name="GAZEBO_MODEL_PATH" value="$(find first_robot)/models:$(optenv GAZEBO_MODEL_PATH)"/>
   <include file="$(find gazebo_ros)/launch/empty_world.launch">
       <arg name="debug" value="$(arg debug)" />
       <arg name="gui" value="$(arg gui)" />
       <arg name="use_sim_time" value="$(arg use_sim_time)" />
       <arg name="headless" value="$(arg headless)" />
       <arg name="paused" default="$(arg paused)"/>
-      <arg name="world_name" value="$(eval find('first_robot') + '/launch/marsyard2022.world' if arg('world') == 'test' else '')"/>
+      <arg name="world_name" value="$(eval find('first_robot') + '/launch/test_zone.world' if arg('world') == 'test' else '')"/>
   </include>
 
   <!-- <arg name="world_file" default="$(find first_robot)/launch/office_small.world"/>
